@@ -1,0 +1,50 @@
+name: Gece Klip Fabrikası (Gemini)
+
+on:
+  # Her gece Türkiye saatiyle 03:00'te çalışır (UTC 00:00)
+  schedule:
+    - cron: '0 0 * * *'
+  # İstediğin an GitHub arayüzünden elle test etmek için:
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: 'İşlenecek YouTube/Kick Video Linki'
+        required: true
+        default: '[https://www.youtube.com/watch?v=ORNEK_VIDEO_ID](https://www.youtube.com/watch?v=ORNEK_VIDEO_ID)'
+
+jobs:
+  klip-uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Depo dosyalarını al
+        uses: actions/checkout@v4
+
+      - name: Python 3.12 kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: ffmpeg ve sistem paketlerini kur
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Python kütüphanelerini kur
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Klip fabrikasını çalıştır
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VIDEO_URL: ${{ github.event.inputs.video_url || '[https://www.youtube.com/watch?v=ORNEK_VIDEO_ID](https://www.youtube.com/watch?v=ORNEK_VIDEO_ID)' }}
+        run: python klip_fabrikasi.py
+
+      - name: Hazır klipleri sabah indirmek üzere yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: hazir-klipler-${{ github.run_id }}
+          path: cikti_klipler/
+          retention-days: 7
