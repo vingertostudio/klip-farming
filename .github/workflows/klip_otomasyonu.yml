@@ -36,6 +36,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+          - name: Deno kur (yt-dlp YouTube çözümü için)
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
       - name: Klip fabrikasını çalıştır
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
