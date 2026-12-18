@@ -14,12 +14,15 @@ client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
 
 def video_indir(url, cikti):
     print("Video indiriliyor...")
-    subprocess.run([
+    cmd = [
         "yt-dlp",
         "-f", "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best",
         "-o", cikti,
-        url
-    ], check=True)
+    ]
+    if os.path.exists("cookies.txt"):
+        cmd.extend(["--cookies", "cookies.txt"])
+    cmd.append(url)
+    subprocess.run(cmd, check=True)
 
 def transkript_cikar(video_yolu):
     print("Whisper ile transkript çıkarılıyor...")
