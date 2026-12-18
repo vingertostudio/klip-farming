@@ -16,6 +16,7 @@ def video_indir(url, cikti):
     print("Video indiriliyor...")
     cmd = [
         "yt-dlp",
+        "--remote-components", "ejs:github",
         "--extractor-args", "youtube:player_client=android,web",
         "-f", "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best",
         "-o", cikti,
