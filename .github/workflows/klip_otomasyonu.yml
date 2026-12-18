@@ -10,7 +10,7 @@ on:
       video_url:
         description: 'İşlenecek YouTube/Kick Video Linki'
         required: true
-        default: '[https://www.youtube.com/watch?v=ORNEK_VIDEO_ID](https://www.youtube.com/watch?v=ORNEK_VIDEO_ID)'
+        default: 'https://www.youtube.com/watch?v=ORNEK_VIDEO_ID'
 
 jobs:
   klip-uret:
@@ -36,7 +36,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-          - name: Deno kur (yt-dlp YouTube çözümü için)
+      - name: Deno kur (yt-dlp YouTube çözümü için)
         uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
